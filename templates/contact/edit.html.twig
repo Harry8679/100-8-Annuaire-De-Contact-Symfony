@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier — {{ contact.nomComplet }}{% endblock %}
+
+{% block body %}
+
+<a href="{{ path('app_contact_index') }}"
+   class="text-sm text-gray-400 hover:text-gray-700 mb-6 inline-block">
+    ← Retour à l'annuaire
+</a>
+
+<h1 class="text-3xl font-bold text-gray-900 mb-1">Modifier le contact</h1>
+<p class="text-gray-400 mb-8">{{ contact.nomComplet }}</p>
+
+{# Exactement le même formulaire que new.html.twig
+   mais les champs sont pré-remplis automatiquement
+   car on a passé l'objet $contact à createForm() #}
+{{ form_start(form) }}
+
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col gap-5">
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                {{ form_label(form.prenom, null, {
+                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+                }) }}
+                {{ form_widget(form.prenom) }}
+                {{ form_errors(form.prenom) }}
+            </div>
+            <div>
+                {{ form_label(form.nom, null, {
+                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+                }) }}
+                {{ form_widget(form.nom) }}
+                {{ form_errors(form.nom) }}
+            </div>
+        </div>
+
+        <div>
+            {{ form_label(form.email, null, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            {{ form_widget(form.email) }}
+            {{ form_errors(form.email) }}
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                {{ form_label(form.telephone, null, {
+                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+                }) }}
+                {{ form_widget(form.telephone) }}
+            </div>
+            <div>
+                {{ form_label(form.categorie, null, {
+                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+                }) }}
+                {{ form_widget(form.categorie) }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="flex gap-3 mt-6">
+        <button type="submit"
+                class="bg-gray-900 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-gray-700">
+            Enregistrer les modifications
+        </button>
+        <a href="{{ path('app_contact_index') }}"
+           class="border border-gray-300 text-gray-500 px-6 py-3 rounded-xl text-sm hover:bg-gray-100">
+            Annuler
+        </a>
+    </div>
+
+{{ form_end(form) }}
+
+{% endblock %}
